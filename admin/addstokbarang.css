@@ -1,0 +1,76 @@
+:root {
+  --navy: #0f3652;
+  --cream: #f6f7fb;
+  --blue: #2f6592;
+  --accent: #2b6ef3;
+  --radius: 18px;
+}
+
+* {
+  font-family: "Poppins", system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #d8e0ea;
+}
+.app-header .nav-link {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  transition: 0.2s;
+}
+.app-header .nav-link.active,
+.app-header .nav-link:hover {
+  color: #0f2f49;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #194868;
+}
+
+.btn-login {
+  background: #2d5070;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+}
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+.card-soft {
+  background: #e2e8f0;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.shadow-drop {
+  box-shadow: 0 12px 30px rgba(23, 54, 82, 0.15);
+}
+
+.img-preview {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .img-preview {
+    margin-bottom: 1rem;
+  }
+  .form-control {
+    font-size: 14px;
+  }
+  .btn {
+    font-size: 14px;
+  }
+}

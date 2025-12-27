@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stok Barang - Admin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+
+  <body>
+    <header>
+      <div class="brand">LOGO</div>
+      <nav>
+        <a href="#">Status Kegiatan</a>
+        <a href="#">Data Siswa</a>
+        <a href="#">Kegiatan Marketing</a>
+        <a href="#" class="fw-semibold">Stok Barang</a>
+        <a href="#" class="fw-semibold">Managemen Akun</a>
+      </nav>
+      <button class="btn-login">Log In</button>
+    </header>
+
+    <main class="main container">
+      <div class="toolbar">
+        <button id="btnAdd" title="Tambah Barang">➕</button>
+        <button id="btnDeleteAll" title="Hapus Semua">🗑️</button>
+      </div>
+      <div
+        id="barangList"
+        class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 justify-content-center"
+      ></div>
+    </main>
+
+    <!-- Modal Tambah/Edit -->
+    <div
+      class="modal fade"
+      id="barangModal"
+      tabindex="-1"
+      aria-labelledby="barangModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="barangModalLabel">Tambah Barang</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="barangForm">
+              <input type="hidden" id="barangId" />
+              <div class="mb-3 text-center">
+                <label class="form-label">Gambar Barang</label>
+                <input type="file" id="barangImg" class="form-control" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Nama Barang</label>
+                <input
+                  type="text"
+                  id="barangNama"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Deskripsi</label>
+                <textarea id="barangDesc" class="form-control"></textarea>
+              </div>
+              <div class="mb-3 d-flex align-items-center gap-2">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="minusBtn"
+                >
+            
+                </button>
+                <input
+                  type="number"
+                  id="barangStok"
+                  class="form-control text-center"
+                  style="max-width: 100px"
+                  value="0"
+                  min="0"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="plusBtn"
+                >
+                  +
+                </button>
+              </div>
+              <div class="text-end">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Data barang disimpan sementara di LocalStorage
+      const LS_KEY = "stokBarangData";
+      const getData = () => JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+      const saveData = (d) => localStorage.setItem(LS_KEY, JSON.stringify(d));
+
+      const barangList = document.getElementById("barangList");
+      const barangModal = new bootstrap.Modal("#barangModal");
+
+      function renderBarang() {
+        const data = getData();
+        barangList.innerHTML = "";
+        if (!data.length) {
+          barangList.innerHTML =
+            '<div class="text-center text-muted">Belum ada barang.</div>';
+          return;
+        }
+
+        data.forEach((b, i) => {
+          const col = document.createElement("div");
+          col.className = "col-12 col-sm-6 col-md-4 col-lg-3 position-relative";
+          col.innerHTML = `
+            <div class="card-item position-relative">
+              <button class="delete-btn" title="Hapus" data-index="${i}">✖</button>
+              <img src="${b.img || "https://via.placeholder.com/80"}" alt="${
+            b.nama
+          }" />
+              <div class="title">${b.nama}</div>
+              <div class="text-muted small">${b.desc || "-"}</div>
+              <div class="counter">
+                <button data-action="minus" data-index="${i}">-</button>
+                <span>${b.stok}</span>
+                <button data-action="plus" data-index="${i}">+</button>
+              </div>
+            </div>`;
+          barangList.appendChild(col);
+        });
+      }
+
+      // Tombol + / -
+      barangList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const idx = btn.dataset.index;
+        if (idx === undefined) return;
+
+        const data = getData();
+        if (btn.dataset.action === "plus") data[idx].stok++;
+        else if (btn.dataset.action === "minus" && data[idx].stok > 0)
+          data[idx].stok--;
+        else if (btn.classList.contains("delete-btn")) {
+          if (confirm("Hapus barang ini?")) data.splice(idx, 1);
+        }
+        saveData(data);
+        renderBarang();
+      });
+
+      // Tambah barang
+      document.getElementById("btnAdd").addEventListener("click", () => {
+        document.getElementById("barangForm").reset();
+        document.getElementById("barangId").value = "";
+        barangModal.show();
+      });
+
+      // Hapus semua
+      document.getElementById("btnDeleteAll").addEventListener("click", () => {
+        if (confirm("Hapus semua barang?")) {
+          saveData([]);
+          renderBarang();
+        }
+      });
+
+      // Form submit
+      document
+        .getElementById("barangForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const id = document.getElementById("barangId").value;
+          const nama = document.getElementById("barangNama").value.trim();
+          const desc = document.getElementById("barangDesc").value.trim();
+          const stok = parseInt(
+            document.getElementById("barangStok").value || 0
+          );
+          const imgFile = document.getElementById("barangImg").files[0];
+
+          const data = getData();
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = reader.result || null;
+            if (id) {
+              // update
+              const idx = data.findIndex((b) => b.id === id);
+              if (idx > -1) data[idx] = { ...data[idx], nama, desc, stok, img };
+            } else {
+              // tambah baru
+              data.push({
+                id: Date.now().toString(),
+                nama,
+                desc,
+                stok,
+                img,
+              });
+            }
+            saveData(data);
+            renderBarang();
+            barangModal.hide();
+          };
+          if (imgFile) reader.readAsDataURL(imgFile);
+          else reader.onload();
+        });
+
+      // Tombol + / - dalam modal
+      document.getElementById("plusBtn").onclick = () => {
+        const stok = document.getElementById("barangStok");
+        stok.value = parseInt(stok.value || 0) + 1;
+      };
+      document.getElementById("minusBtn").onclick = () => {
+        const stok = document.getElementById("barangStok");
+        if (stok.value > 0) stok.value = parseInt(stok.value) - 1;
+      };
+
+      // Render awal
+      renderBarang();
+    </script>
+  </body>
+</html>

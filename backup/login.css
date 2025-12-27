@@ -1,0 +1,180 @@
+/* --- Reset ringan & aksesibilitas --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+:root {
+  --bg-grad: linear-gradient(to right, #e2e2e2, #c9d6ff);
+  --text: #333;
+  --card: #fff;
+  --muted: #eee;
+  --primary: #486284;
+  --primary-hover: #5d7fac;
+  --radius: 12px;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Layout dasar, aman untuk mobile & notch --- */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh; /* gunakan dynamic viewport untuk mobile */
+  background: var(--bg-grad);
+  color: var(--text);
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Bungkus --- */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: grid;
+  place-items: center;
+}
+
+/* --- Kartu Form --- */
+.form-box {
+  width: 100%;
+  max-width: clamp(
+    320px,
+    92vw,
+    480px
+  ); /* fleksibel dari HP sampai desktop kecil */
+  padding: clamp(20px, 4vw, 30px);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+.form-box.active {
+  display: block;
+}
+
+/* --- Heading --- */
+h2 {
+  font-size: clamp(22px, 5.2vw, 34px); /* responsif */
+  text-align: center;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+/* --- Input & Select --- */
+input,
+select {
+  margin: 0 0 14px;
+  width: 100%; /* full, biar tidak overflow di mobile */
+  padding: 12px 14px;
+  background: var(--muted);
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px; /* 16px agar iOS tidak auto-zoom */
+  color: var(--text);
+  line-height: 1.3;
+  transition: box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(93, 127, 172, 0.25);
+  background: #f4f6fb;
+}
+
+/* --- Tombol --- */
+button {
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 46px; /* tap target nyaman */
+  background: var(--primary);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 16px;
+  transition: background 0.2s ease, transform 0.04s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+button:active {
+  transform: translateY(1px);
+}
+
+/* --- Paragraf & Link --- */
+p {
+  font-size: clamp(13px, 3.4vw, 14.5px);
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+p a {
+  color: #7499ec;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+/* --- Media Queries --- */
+
+/* HP kecil / layar sempit */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+  .form-box {
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+  button {
+    min-height: 44px;
+  }
+}
+
+/* Tablet sedang */
+@media (min-width: 481px) and (max-width: 768px) {
+  .form-box {
+    max-width: 520px;
+  }
+  h2 {
+    margin-bottom: 18px;
+  }
+}
+
+/* Layar pendek (landscape HP) */
+@media (max-height: 600px) {
+  body {
+    align-items: flex-start; /* jangan ketutup keyboard */
+  }
+  .container {
+    padding-top: 16px;
+  }
+}
+
+/* Prefer-reduced-motion: kurangi animasi untuk aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

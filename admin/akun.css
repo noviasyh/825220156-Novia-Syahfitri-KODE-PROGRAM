@@ -1,0 +1,185 @@
+:root {
+  --navy: #0f3652;
+  --cream: #f6f7fb;
+  --accent: #2b6ef3;
+  --card: #e9eef4;
+  --radius: 18px;
+}
+
+* {
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+body {
+  background: var(--cream);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #d8e0ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #194868;
+}
+header nav a {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  margin: 0 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+header nav a.fw-semibold,
+header nav a:hover {
+  color: #0f2f49;
+  text-decoration: none;
+}
+
+.btn-login {
+  background: #2d5070;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+}
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+.main {
+  padding-bottom: 40px;
+}
+/* USER MANAGER SECTION */
+.user-manager-wrapper {
+  max-width: 960px;
+  margin: 2rem auto 3rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #264765;
+}
+
+.add-account-btn {
+  font-size: 0.95rem;
+  color: #264765;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.add-account-btn i {
+  font-size: 1rem;
+}
+
+.add-account-btn:hover {
+  text-decoration: underline;
+}
+
+.user-card {
+  background-color: #ffffff;
+  border: 2px solid #264765;
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.user-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #264765;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-wrapper i {
+  font-size: 2.2rem;
+  color: #ffffff;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #264765;
+}
+
+.user-role {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.user-email,
+.user-faculty,
+.user-gender {
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+/* ACTION ICONS */
+.user-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #264765;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #264765;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: #264765;
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-top {
+    padding: 0.75rem 1rem;
+  }
+
+  .user-card {
+    padding: 1rem;
+  }
+
+  .user-card .d-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .user-actions {
+    flex-direction: row;
+  }
+}

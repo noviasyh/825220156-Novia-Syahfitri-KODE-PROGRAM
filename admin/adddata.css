@@ -1,0 +1,90 @@
+/* ===== Header Styling ===== */
+.app-header {
+  background-color: #dfe7f0;
+}
+
+.app-header .brand {
+  font-weight: 700;
+  font-size: 28px;
+  color: #0f3652;
+}
+
+.app-header .nav .nav-link {
+  color: #27485f;
+  font-weight: 600;
+}
+
+.app-header .nav .nav-link.active {
+  text-decoration: underline;
+}
+
+.btn-login {
+  background: #1e3d58;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+/* ===== Form Styling ===== */
+.page-title {
+  font-weight: 700;
+  color: #1b2f3f;
+}
+
+.siswa-form .form-label.required::after {
+  content: " *";
+  color: #d9534f;
+  margin-left: 2px;
+}
+
+.form-control {
+  background: #f7f9fc;
+  border: 1px solid #dbe3ee;
+  border-radius: 10px;
+  height: 44px;
+}
+
+.form-control:focus {
+  border-color: #7aa9ff;
+  box-shadow: 0 0 0 0.2rem rgba(61, 120, 255, 0.15);
+}
+
+/* ===== Tombol bawah ===== */
+.form-actions .btn {
+  height: 44px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background-color: #1e3d58;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #1e3d58;
+}
+
+.btn-light {
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.alert-pos {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1050; /* di atas konten */
+  min-width: 260px;
+}
+/* ===== Responsive ===== */
+@media (max-width: 991.98px) {
+  .page-wrap {
+    padding: 16px;
+  }
+}

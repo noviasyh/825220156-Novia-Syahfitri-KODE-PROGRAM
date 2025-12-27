@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Kegiatan</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #0d6efd;
+      }
+
+      /* HEADER */
+      .app-header {
+        background: #d8e0ea;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0.7rem 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+      }
+      .app-header .nav-link {
+        color: #18354a;
+        font-weight: 600;
+        opacity: 0.9;
+        transition: 0.2s;
+      }
+      .app-header .nav-link.active,
+      .app-header .nav-link:hover {
+        color: var(--primary);
+      }
+      .brand {
+        font-size: 28px;
+        font-weight: 700;
+        color: #194868;
+      }
+      .btn-login {
+        background: var(--primary);
+        color: #fff;
+        border-radius: 10px;
+        padding: 0.4rem 0.9rem;
+      }
+
+      /* BASIC SPACING */
+      section {
+        margin-top: 30px;
+      }
+      .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #194868;
+      }
+      .card {
+        border-radius: 12px;
+      }
+      .form-label {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body class="bg-light">
+    <!-- HEADER -->
+    <header class="app-header py-3 shadow-sm">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="brand">LOGO</div>
+        <ul class="nav d-none d-md-flex gap-3">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Status Kegiatan</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Data Siswa</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Kegiatan Marketing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Stok Barang</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Managemen Akun</a>
+          </li>
+        </ul>
+        <button class="btn btn-login">Log In</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- ARROW BACK -->
+      <div
+        class="d-flex align-items-center mt-4 mb-3"
+        style="cursor: pointer"
+        onclick="history.back()"
+      >
+        <i
+          class="bi bi-arrow-left-circle"
+          style="font-size: 28px; color: #18354a"
+        ></i>
+        <span class="ms-2 fw-semibold" style="font-size: 18px; color: #18354a"
+          >Kembali</span
+        >
+      </div>
+
+      <!-- SECTION 1: PENGAMBILAN BARANG -->
+      <section id="pengambilan-barang">
+        <div class="card p-4">
+          <div class="section-title">📌 Pengambilan Barang</div>
+
+          <!-- INFO KEGIATAN -->
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Kegiatan</label>
+              <input
+                type="text"
+                class="form-control"
+                value="Edu Expo SMA 5"
+                readonly
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nama Tim Yang Hadir</label>
+              <input
+                type="text"
+                class="form-control"
+                value="Tim Marketing Utara"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- LIST BARANG DIPINJAM -->
+          <label class="form-label mt-2">List Barang Dipinjam</label>
+          <table class="table table-bordered bg-white">
+            <thead class="table-secondary">
+              <tr>
+                <th>Nama Barang</th>
+                <th>Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Leaflet</td>
+                <td>200</td>
+              </tr>
+              <tr>
+                <td>Standing Banner</td>
+                <td>2</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- UPLOAD FOTO -->
+          <div class="mt-3">
+            <label class="form-label">Upload Foto Peminjaman Barang</label>
+            <input type="file" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label">Upload Foto Barang yang Diambil</label>
+            <input type="file" class="form-control" accept="image/*" multiple />
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label"
+              >Nama Senior yang Hadir Saat Pengambilan</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Masukkan nama senior"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: UPLOAD DATA SEKOLAH -->
+      <section id="data-sekolah">
+        <div class="card p-4">
+          <div class="section-title">🏫 Upload Data Sekolah</div>
+
+          <label class="form-label">Upload Data Sekolah</label>
+          <input type="file" class="form-control" accept=".pdf, .xls, .xlsx" />
+
+          <label class="form-label mt-3">Catatan Tambahan</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Masukkan catatan jika ada..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PENGEMBALIAN BARANG -->
+      <section id="pengembalian-barang">
+        <div class="card p-4">
+          <div class="section-title">📦 Pengembalian Barang</div>
+
+          <!-- LIST BARANG -->
+          <label class="form-label mt-2">List Barang Dikembalikan</label>
+          <table class="table table-bordered bg-white">
+            <thead class="table-secondary">
+              <tr>
+                <th>Nama Barang</th>
+                <th>Jumlah</th>
+                <th>Kondisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Leaflet</td>
+                <td>120</td>
+                <td>Baik</td>
+              </tr>
+              <tr>
+                <td>Standing Banner</td>
+                <td>2</td>
+                <td>Baik</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- FOTO PENGEMBALIAN -->
+          <div class="mt-3">
+            <label class="form-label">Upload Foto Pengembalian Barang</label>
+            <input type="file" class="form-control" accept="image/*" multiple />
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label">Nama Senior yang Mengembalikan</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Masukkan nama senior"
+            />
+          </div>
+
+          <!-- LPJ UPLOAD -->
+          <div class="mt-4">
+            <label class="form-label"
+              >Upload LPJ (PDF / Gambar / Excel / Word)</label
+            >
+            <input
+              type="file"
+              class="form-control"
+              accept=".pdf, .doc, .docx, .xls, .xlsx, image/*"
+            />
+            <small class="text-muted"
+              >Format diperbolehkan: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG</small
+            >
+          </div>
+
+          <button class="btn btn-primary mt-3">Simpan Data Pengembalian</button>
+        </div>
+      </section>
+
+      <br /><br />
+    </div>
+  </body>
+</html>

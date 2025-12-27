@@ -1,0 +1,185 @@
+/* ================================
+   ROOT COLOR & GLOBAL
+================================ */
+:root {
+  --navy: #0f3652;
+  --cream: #f6f7fb;
+  --accent: #2b6ef3;
+  --card: #e9eef4;
+  --radius: 18px;
+}
+
+* {
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+body {
+  background: var(--cream);
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   HEADER (SAMA PERSIS DENGAN STYLE KAMU)
+================================ */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #d8e0ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #194868;
+}
+
+header nav a {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  margin: 0 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+header nav a.fw-semibold,
+header nav a:hover {
+  color: #0f2f49;
+  text-decoration: none;
+}
+
+.btn-login {
+  background: #2d5070;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+/* ================================
+   WRAPPER
+================================ */
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f3652;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* ================================
+   ADD ACCOUNT BOX
+================================ */
+.account-box {
+  border: 2px solid #1b4f72;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* ================================
+   AVATAR ICON
+================================ */
+.avatar-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e7f2ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  color: #1b4f72;
+  border: 2px solid #1b4f72;
+}
+
+/* ================================
+   FORM ELEMENTS
+================================ */
+.form-label {
+  font-weight: 600;
+  color: #0f3652;
+}
+
+.form-label.required::after {
+  content: " *";
+  color: red;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1.5px solid #c9d3dd;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #1b4f72;
+  box-shadow: 0 0 0 2px rgba(27, 79, 114, 0.2);
+}
+
+/* ================================
+   SAVE BUTTON
+================================ */
+.btn-save {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 26px;
+  border: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-save:hover {
+  background: #1e5bdd;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   FILE INPUT
+================================ */
+input[type="file"] {
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .account-box {
+    padding: 20px;
+  }
+
+  .avatar-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  .btn-save {
+    width: 100%;
+    margin-top: 10px;
+  }
+}

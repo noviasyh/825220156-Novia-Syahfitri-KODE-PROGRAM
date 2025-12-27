@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kegiatan Marketing</title>
+
+    <!-- Bootstrap & Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Style -->
+    <link rel="stylesheet" href="schedulemark.css" />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+<body>
+
+  <header class="app-header py-3 shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="brand">LOGO</div>
+      <ul class="nav d-none d-md-flex gap-3">
+        <li class="nav-item"><a class="nav-link active" href="statuskegiatan.php">Status Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link" href="datasiswa.php">Data Siswa</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedulemark.html">Kegiatan Marketing</a></li>
+        <li class="nav-item"><a class="nav-link" href="stokbarang.php">Stok Barang</a></li>
+        <li class="nav-item"><a class="nav-link" href="akun.php">Managemen Akun</a></li>
+      </ul>
+      <button class="btn btn-login" onclick="location.href='indexadmin.php'">Login</button>
+    </div>
+  </header>
+    <!-- CONTENT -->
+    <main class="page-wrap container-fluid">
+      <div class="mb-3 title-page">Kegiatan Marketing</div>
+
+      <div class="row g-4">
+        <!-- Kalender -->
+        <div class="col-12 col-lg-6">
+          <div class="card-soft h-100 shadow-drop">
+            <div class="card-header fw-bold">Marketing Schedule</div>
+            <div class="calendar-wrap"><div id="calendar"></div></div>
+          </div>
+        </div>
+
+        <!-- Modal Edit -->
+        <div
+          class="modal fade"
+          id="editModal"
+          tabindex="-1"
+          aria-labelledby="editModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Kegiatan</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form id="editEventForm">
+                  <input type="hidden" id="editEventId" />
+                  <div class="mb-3">
+                    <label class="form-label">Nama Kegiatan</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="editEventName"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Tanggal</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="editEventDate"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Tim</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="editEventTeam"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Jenis Kegiatan</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="editEventType"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Waktu Mulai</label>
+                    <input
+                      type="time"
+                      class="form-control"
+                      id="editEventStartTime"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Waktu Selesai</label>
+                    <input
+                      type="time"
+                      class="form-control"
+                      id="editEventEndTime"
+                    />
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Tutup
+                </button>
+                <button type="button" class="btn btn-primary" id="saveEditBtn">
+                  Simpan Perubahan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Daftar Kegiatan -->
+        <div class="col-12 col-lg-6">
+          <div class="card-soft h-100 shadow-drop">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <div class="fw-bold">
+                Daftar Kegiatan
+                <span id="listDateLabel" class="text-muted fw-normal"></span>
+              </div>
+              <div class="tools-bar">
+                <button id="btnDelete" class="btn-icon d-none" title="Hapus">
+                  <i class="bi bi-trash"></i>
+                </button>
+                <button id="btnEdit" class="btn-icon d-none" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button id="btnAdd" class="btn-icon" title="Tambah">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+            </div>
+            <div class="p-3">
+              <div id="eventList"></div>
+              <div id="emptyState" class="text-center text-muted py-4 d-none">
+                Belum ada kegiatan pada tanggal ini.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_URL = "schedulemark.php";
+      let DATA = [];
+      let selectedId = null;
+
+      // Inisialisasi kalender
+      const calendar = new FullCalendar.Calendar(
+        document.getElementById("calendar"),
+        {
+          initialView: "dayGridMonth",
+          selectable: true,
+          headerToolbar: { left: "prev,next", center: "title", right: "" },
+          dateClick(info) {
+            renderListForDate(info.dateStr);
+          },
+        }
+      );
+      calendar.render();
+
+      // Ambil data dari server
+      async function loadData() {
+        const res = await fetch(API_URL);
+        DATA = await res.json();
+        console.log("DATA:", DATA);
+        calendar.removeAllEvents();
+        DATA.forEach((ev) => {
+          calendar.addEvent({
+            id: ev.idschedule,
+            title: `${ev.location} • ${ev.type}`,
+            start: ev.date,
+            allDay: true,
+          });
+        });
+        renderListForDate(new Date().toISOString().slice(0, 10));
+      }
+
+      // Render list kegiatan per tanggal
+      function renderListForDate(dateStr) {
+        const wrap = document.getElementById("eventList");
+        const empty = document.getElementById("emptyState");
+        document.getElementById("listDateLabel").textContent =
+          "– " +
+          new Date(dateStr).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+        wrap.innerHTML = "";
+
+        const items = DATA.filter((x) => x.date === dateStr);
+        if (items.length === 0) {
+          empty.classList.remove("d-none");
+          return;
+        }
+        empty.classList.add("d-none");
+
+        items.forEach((ev) => {
+          const div = document.createElement("div");
+          div.className = "event-item";
+          div.dataset.id = ev.idschedule;
+          div.innerHTML = `
+            <div class="fw-bold">${ev.location}</div>
+            <div>${ev.date}</div>
+            <div>${ev.startTime || ""} - ${ev.endTime || ""}</div>
+            <div class="text-muted">${ev.type || ""}</div>
+            <div>${ev.team || ""}</div>
+          `;
+          div.addEventListener("click", () => selectCard(div));
+          wrap.appendChild(div);
+        });
+      }
+
+      function selectCard(card) {
+        document
+          .querySelectorAll(".event-item")
+          .forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedId = parseInt(card.dataset.id);
+        toggleButtons(true);
+      }
+
+      function toggleButtons(show) {
+        document.getElementById("btnEdit").classList.toggle("d-none", !show);
+        document.getElementById("btnDelete").classList.toggle("d-none", !show);
+      }
+
+      // Tombol Edit
+      document.getElementById("btnEdit").addEventListener("click", () => {
+        const ev = DATA.find((x) => x.idschedule === selectedId);
+        if (!ev) return alert("Pilih kegiatan dulu!");
+
+        document.getElementById("editEventId").value = ev.idschedule;
+        document.getElementById("editEventName").value = ev.location;
+        document.getElementById("editEventDate").value = ev.date;
+        document.getElementById("editEventTeam").value = ev.team;
+        document.getElementById("editEventType").value = ev.type;
+        document.getElementById("editEventStartTime").value =
+          ev.startTime || "";
+        document.getElementById("editEventEndTime").value = ev.endTime || "";
+
+        new bootstrap.Modal("#editModal").show();
+      });
+
+      // Simpan Edit
+      document
+        .getElementById("saveEditBtn")
+        .addEventListener("click", async () => {
+          const data = {
+            action: "update",
+            id: parseInt(document.getElementById("editEventId").value),
+            location: document.getElementById("editEventName").value,
+            date: document.getElementById("editEventDate").value,
+            team: document.getElementById("editEventTeam").value,
+            type: document.getElementById("editEventType").value,
+            startTime: document.getElementById("editEventStartTime").value,
+            endTime: document.getElementById("editEventEndTime").value,
+          };
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          const result = await res.json();
+          alert(result.msg || "Perubahan disimpan!");
+          bootstrap.Modal.getInstance(
+            document.getElementById("editModal")
+          ).hide();
+          await loadData();
+        });
+
+      // Tombol Delete
+      document
+        .getElementById("btnDelete")
+        .addEventListener("click", async () => {
+          if (!selectedId) return alert("Pilih kegiatan yang ingin dihapus!");
+          if (!confirm("Yakin ingin menghapus kegiatan ini?")) return;
+
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "delete", id: selectedId }),
+          });
+          const result = await res.json();
+          alert(result.msg || "Data dihapus!");
+          await loadData();
+          toggleButtons(false);
+        });
+
+      // Tombol Tambah (pindah ke halaman tambah)
+      document.getElementById("btnAdd").addEventListener("click", () => {
+        location.href = "addschedule.html";
+      });
+
+      loadData();
+    </script>
+  </body>
+</html>

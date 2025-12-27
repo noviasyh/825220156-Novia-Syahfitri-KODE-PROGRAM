@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Detail Data Siswa per Sekolah</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        background-color: #f5f5f5;
+      }
+      .card-soft {
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        background-color: #ffffff;
+      }
+    </style>
+  </head>
+  <body class="py-4">
+    <div class="container">
+      <h2 class="mb-3">Detail Data Siswa per Sekolah</h2>
+      <a href="datasiswa.php" class="btn btn-secondary btn-sm mb-3"
+        >← Kembali ke daftar</a
+      >
+
+      <!-- MODE TAMPIL (READ ONLY) -->
+      <div id="viewMode" class="card card-soft p-4 mt-2">
+        <div class="row">
+          <div class="col-md-2"></div>
+
+          <div class="col-md-8">
+            <!-- Contoh data statis, nanti bisa diganti echo PHP -->
+            <h4 id="studentName">Nama Sekolah: SMA Contoh 1</h4>
+
+            <p id="studentDesc">
+              Deskripsi Sekolah: Sekolah mitra untuk sosialisasi fakultas.
+            </p>
+
+            <p id="studentDate">
+              <strong>Tanggal Kegiatan:</strong> 2025-12-09
+            </p>
+
+            <p id="studentFakultas">
+              <strong>Fakultas Utama:</strong> Fakultas Teknologi Informasi
+            </p>
+
+            <p id="studentJumlah"><strong>Jumlah Siswa:</strong> 500 Siswa</p>
+
+            <div class="mt-3">
+              <button id="btnEdit" class="btn btn-warning">Edit</button>
+              <button
+                id="btnDelete"
+                class="btn btn-danger"
+                onclick="deleteData()"
+              >
+                Hapus
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE EDIT -->
+      <div id="editMode" class="card card-soft p-4 mt-2" style="display: none">
+        <div class="row">
+          <div class="col-md-2"></div>
+
+          <div class="col-md-8">
+            <h4 class="mb-3">Edit Data Sekolah</h4>
+
+            <div class="mb-2">
+              <label for="editName" class="form-label">Nama Sekolah</label>
+              <input
+                id="editName"
+                class="form-control"
+                placeholder="Nama Sekolah"
+              />
+            </div>
+
+            <div class="mb-2">
+              <label for="editDesc" class="form-label">Deskripsi</label>
+              <textarea
+                id="editDesc"
+                class="form-control"
+                rows="3"
+                placeholder="Deskripsi Sekolah"
+              ></textarea>
+            </div>
+
+            <div class="mb-2">
+              <label for="editTanggalKegiatan" class="form-label"
+                >Tanggal Kegiatan</label
+              >
+              <input
+                id="editTanggalKegiatan"
+                type="date"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-2">
+              <label for="editFakultas" class="form-label"
+                >Fakultas Utama</label
+              >
+              <select id="editFakultas" class="form-select">
+                <option value="">-- Pilih Fakultas --</option>
+                <option value="Ekonomi dan Bisnis">Ekonomi dan Bisnis</option>
+                <option value="Ilmu Komunikasi">Ilmu Komunikasi</option>
+                <option value="Teknologi Informasi">Teknologi Informasi</option>
+                <option value="Teknik">Teknik</option>
+                <option value="Psikologi">Psikologi</option>
+                <option value="Hukum">Hukum</option>
+                <option value="FSRD">FSRD</option>
+                <option value="Kedokteran">Kedokteran</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="editJumlahSiswa" class="form-label"
+                >Jumlah Siswa</label
+              >
+              <input
+                id="editJumlahSiswa"
+                type="number"
+                class="form-control"
+                min="0"
+              />
+            </div>
+
+            <div class="d-flex gap-2">
+              <button id="btnSave" class="btn btn-primary">Simpan</button>
+              <button id="btnCancel" class="btn btn-outline-secondary">
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Helper ambil teks setelah tanda ":"
+      function getTextAfterColon(text) {
+        const parts = text.split(":");
+        return parts.slice(1).join(":").trim();
+      }
+
+      const viewMode = document.getElementById("viewMode");
+      const editMode = document.getElementById("editMode");
+
+      const studentName = document.getElementById("studentName");
+      const studentDesc = document.getElementById("studentDesc");
+      const studentDate = document.getElementById("studentDate");
+      const studentFakultas = document.getElementById("studentFakultas");
+      const studentJumlah = document.getElementById("studentJumlah");
+
+      const editName = document.getElementById("editName");
+      const editDesc = document.getElementById("editDesc");
+      const editTanggal = document.getElementById("editTanggalKegiatan");
+      const editFakultas = document.getElementById("editFakultas");
+      const editJumlah = document.getElementById("editJumlahSiswa");
+
+      const btnEdit = document.getElementById("btnEdit");
+      const btnSave = document.getElementById("btnSave");
+      const btnCancel = document.getElementById("btnCancel");
+
+      // Klik tombol Edit → pindah ke mode edit + isi field dari tampilan
+      btnEdit.addEventListener("click", function () {
+        viewMode.style.display = "none";
+        editMode.style.display = "block";
+
+        editName.value = getTextAfterColon(studentName.textContent);
+        editDesc.value = getTextAfterColon(studentDesc.textContent);
+
+        // ambil tanggal setelah "Tanggal Kegiatan:"
+        const dateText = studentDate.textContent
+          .replace("Tanggal Kegiatan:", "")
+          .trim();
+        editTanggal.value = dateText; // diasumsikan format YYYY-MM-DD
+
+        editFakultas.value = getTextAfterColon(studentFakultas.textContent);
+        const jumlahText = getTextAfterColon(studentJumlah.textContent)
+          .replace(" Siswa", "")
+          .trim();
+        editJumlah.value = jumlahText || 0;
+      });
+
+      // Klik tombol Batal → kembali ke mode tampilan
+      btnCancel.addEventListener("click", function () {
+        editMode.style.display = "none";
+        viewMode.style.display = "block";
+      });
+
+      // Klik tombol Simpan → update tampilan dari nilai field edit
+      btnSave.addEventListener("click", function () {
+        const name = editName.value.trim();
+        const desc = editDesc.value.trim();
+        const tanggal = editTanggal.value;
+        const fakultas = editFakultas.value;
+        const jumlahSiswa = editJumlah.value || 0;
+
+        studentName.textContent = `Nama Sekolah: ${name}`;
+        studentDesc.textContent = `Deskripsi Sekolah: ${desc}`;
+        studentDate.innerHTML = `<strong>Tanggal Kegiatan:</strong> ${tanggal}`;
+        studentFakultas.innerHTML = `<strong>Fakultas Utama:</strong> ${fakultas}`;
+        studentJumlah.innerHTML = `<strong>Jumlah Siswa:</strong> ${jumlahSiswa} Siswa`;
+
+        editMode.style.display = "none";
+        viewMode.style.display = "block";
+
+        // Catatan:
+        // Di sini baru mengubah tampilan di front-end.
+        // Kalau mau disimpan ke database, tambahkan AJAX/fetch POST ke PHP.
+      });
+
+      // Contoh fungsi hapus (nanti ganti dengan konfirmasi + redirect ke PHP delete)
+      function deleteData() {
+        if (confirm("Yakin ingin menghapus data ini?")) {
+          alert("Contoh: di sini panggil PHP untuk hapus data.");
+        }
+      }
+    </script>
+  </body>
+</html>

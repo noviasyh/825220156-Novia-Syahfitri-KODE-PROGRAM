@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Kegiatan & Data Siswa</title>
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FullCalendar -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css"
+      rel="stylesheet"
+    />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0f3652;
+        --panel: #113954;
+        --cream: #f6f7fb;
+        --blue: #2f6592;
+        --accent: #113954;
+        --radius: 18px;
+      }
+      * {
+        font-family: "Poppins", system-ui, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      body {
+        background: var(--cream);
+      }
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: #d8e0ea;
+      }
+      .app-header .nav-link {
+        color: #18354a;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .app-header .nav-link.active,
+      .app-header .nav-link:hover {
+        color: #0f2f49;
+      }
+      .brand {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #194868;
+      }
+      .btn-login {
+        background: #2d5070;
+        color: #fff;
+        border-radius: 10px;
+        padding: 0.4rem 0.9rem;
+      }
+      .shell {
+        padding: 40px 22px 60px;
+      }
+      .card-soft {
+        background: #fff;
+        border: 0;
+        border-radius: var(--radius);
+        box-shadow: 0 24px 50px rgba(8, 34, 64, 0.12);
+      }
+      .card-soft .card-header {
+        background: transparent;
+        border: 0;
+        padding: 16px 18px 0;
+      }
+      .chart-wrap {
+        padding: 18px 22px 26px;
+      }
+      .legend-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        margin-right: 8px;
+      }
+      .calendar-wrap {
+        padding: 16px;
+      }
+      .fc .fc-toolbar-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #142f44;
+      }
+      .fc .fc-button {
+        border-radius: 10px;
+        border: 0;
+        background: #ecf2f8;
+        color: #21425e;
+      }
+      .fc .fc-button-primary:not(:disabled).fc-button-active,
+      .fc .fc-button-primary:not(:disabled):active {
+        background: #21425e;
+        color: #fff;
+      }
+      .fc .fc-daygrid-day.fc-day-today {
+        background: rgba(43, 110, 243, 0.08);
+      }
+      .role-pill {
+        background: #fff;
+        border: 1px solid #d7e1ec;
+        border-radius: 999px;
+        padding: 6px;
+      }
+      .role-pill .btn {
+        border-radius: 999px;
+      }
+      .role-pill .btn.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      .shadow-drop {
+        filter: drop-shadow(0 14px 28px rgba(23, 54, 82, 0.18));
+      }
+      .modal-content {
+        border: 0;
+        border-radius: 16px;
+      }
+      .form-control,
+      .form-select {
+        border-radius: 12px;
+      }
+      @media (max-width: 991.98px) {
+        .shell {
+          padding: 24px 14px 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="app-header py-3 shadow-sm">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="brand">LOGO</div>
+        <ul class="nav d-none d-md-flex gap-3">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              href="http://localhost/skripsi/user/schedulemarkuser.html"
+              >Status Kegiatan</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../admin/datasiswa.php">Data Siswa</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              href="http://localhost/skripsi/user/schedulemarkuser.html"
+              >Kegiatan Marketing</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              href="http://localhost/skripsi/user/stokbaranguser.php"
+              >Stok Barang</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="http://localhost/skripsi/admin/akun.php"
+              >Akun</a
+            >
+          </li>
+        </ul>
+        <button
+          class="btn btn-login"
+          onclick="location.href='http://localhost/skripsi/user/dashboard.php'"
+        >
+          Dashboard
+        </button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="shell">
+      <div class="container">
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+        >
+          <div class="h5 m-0 text-secondary">Dashboard</div>
+          <div class="role-pill d-flex gap-1">
+            <button
+              class="btn btn-sm px-3 btn-outline-secondary active"
+              data-role="user"
+            >
+              User
+            </button>
+            <button
+              class="btn btn-sm px-3 btn-outline-secondary"
+              data-role="admin"
+            >
+              Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Donut -->
+          <div class="col-12 col-lg-6">
+            <div class="card-soft h-100 shadow-drop">
+              <div
+                class="card-header d-flex align-items-center justify-content-between"
+              >
+                <div class="fw-bold">Daftar Siswa</div>
+                <div class="small text-muted">Total pendaftar per sekolah</div>
+              </div>
+              <div class="chart-wrap">
+                <div class="row g-0">
+                  <div class="col-12 col-md-7">
+                    <canvas
+                      id="donutChart"
+                      height="240"
+                      aria-label="Donut Chart"
+                    ></canvas>
+                  </div>
+                  <div class="col-12 col-md-5 ps-md-3 pt-3 pt-md-0">
+                    <div
+                      id="chartTotal"
+                      class="display-6 fw-bold text-center text-md-start mb-2"
+                    >
+                      0
+                    </div>
+                    <div id="legend" class="small"></div>
+                    <hr />
+                    <div class="d-flex gap-2 flex-wrap">
+                      <button id="btnResetChart" class="btn btn-light btn-sm">
+                        Reset
+                      </button>
+                      <button
+                        id="btnSampleChart"
+                        class="btn btn-outline-primary btn-sm"
+                      >
+                        Load Contoh Data
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div class="col-12 col-lg-6">
+            <div class="card-soft h-100 shadow-drop">
+              <div class="card-header">
+                <div class="fw-bold">Marketing Schedule</div>
+              </div>
+              <div class="calendar-wrap">
+                <div id="calendar"></div>
+                <div class="d-flex gap-2 mt-3">
+                  <button
+                    id="btnTambahKegiatan"
+                    class="btn btn-primary btn-sm d-none"
+                  >
+                    + Kegiatan
+                  </button>
+                  <button
+                    id="btnHapusSemua"
+                    class="btn btn-outline-danger btn-sm d-none"
+                  >
+                    Hapus Semua
+                  </button>
+                </div>
+                <div class="small text-muted mt-2">
+                  *Admin dapat buat/edit/hapus kegiatan. User dapat mendaftar
+                  sebagai petugas pada kegiatan.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Kegiatan (Admin) -->
+    <div class="modal fade" id="kegiatanModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Kegiatan</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <form id="formKegiatan">
+            <div class="modal-body">
+              <input type="hidden" id="eventId" />
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label">Judul</label>
+                  <input
+                    class="form-control"
+                    id="judul"
+                    required
+                    placeholder="Contoh: Sosialisasi Kampus di SMA 1"
+                  />
+                  <textarea name="judul"></textarea>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Mulai</label>
+                  <input type="date" class="form-control" id="mulai" required />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Selesai</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="selesai"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Lokasi</label>
+                  <input
+                    class="form-control"
+                    id="lokasi"
+                    placeholder="SMA 1 Jakarta"
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Catatan</label>
+                  <textarea
+                    class="form-control"
+                    id="catatan"
+                    rows="2"
+                    placeholder="Detail kegiatan..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-bs-dismiss="modal"
+              >
+                Batal
+              </button>
+              <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Petugas (User) -->
+    <div class="modal fade" id="petugasModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Daftar Petugas</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <form id="formPetugas" data-autosave="true">
+            <div class="modal-body">
+              <input type="hidden" id="eventIdPetugas" />
+              <div class="mb-2">
+                <label class="form-label">Nama Petugas</label>
+                <input
+                  class="form-control"
+                  id="namaPetugas"
+                  required
+                  placeholder="Nama Anda"
+                />
+                <textarea name="namaPetugas"></textarea>
+              </div>
+              <div>
+                <div class="small text-muted">Petugas terdaftar:</div>
+                <ul id="listPetugas" class="list-group list-group-flush"></ul>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-bs-dismiss="modal"
+              >
+                Tutup
+              </button>
+              <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+      /* ======================= GUEST GUARD ======================= */
+      const IS_LOGGED_IN = false; // nanti ambil dari backend
+      const LOGIN_URL = "login.php"; // ganti sesuai route login
+
+      const gotoLogin = (reason = "guest") => {
+        const u = new URL(LOGIN_URL, location.href);
+        u.searchParams.set("ref", reason);
+        location.href = u.toString();
+      };
+
+      // semua link navbar / tombol role diarahkan ke login saat guest
+      document.querySelectorAll("[data-guard], [data-role]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (!IS_LOGGED_IN) {
+            e.preventDefault();
+            gotoLogin("nav");
+          }
+        });
+      });
+
+      /* ================== LocalStorage util ================== */
+      const LS = {
+        get: (k, def) => {
+          try {
+            return JSON.parse(localStorage.getItem(k)) ?? def;
+          } catch {
+            return def;
+          }
+        },
+        set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+        del: (k) => localStorage.removeItem(k),
+      };
+
+      /* ================== Role Switcher (UI only) ==================
+         (Saat guest, klik role akan ke login; state diabaikan) */
+      let currentRole = LS.get("role", "user");
+      document.querySelectorAll("[data-role]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.role === currentRole);
+      });
+
+      /* ================== CHART ================== */
+      const ctx = document.getElementById("donutChart");
+      const defaultLabels = [
+        "Sekolah A",
+        "Sekolah B",
+        "Sekolah C",
+        "Sekolah D",
+        "Sekolah E",
+        "Sekolah F",
+        "Sekolah G",
+      ];
+      let chartData = LS.get(
+        "chartData",
+        defaultLabels.map(() => 0)
+      );
+
+      const donutChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: defaultLabels,
+          datasets: [{ data: chartData, borderWidth: 0, cutout: "62%" }],
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          maintainAspectRatio: true,
+        },
+      });
+
+      function renderLegend() {
+        const legend = document.getElementById("legend");
+        legend.innerHTML = "";
+        donutChart.data.labels.forEach((lbl, idx) => {
+          const color = donutChart
+            .getDatasetMeta(0)
+            .controller._resolveDatasetElementOptions(idx).backgroundColor;
+          const val = donutChart.data.datasets[0].data[idx] || 0;
+          const el = document.createElement("div");
+          el.className = "d-flex align-items-center mb-1";
+          el.innerHTML = `<span class="legend-dot" style="background:${color}"></span>${lbl}<span class="ms-auto fw-semibold">${val}</span>`;
+          // guard legend click
+          el.addEventListener("click", (e) => {
+            if (!IS_LOGGED_IN) {
+              e.preventDefault();
+              gotoLogin("chart-legend");
+            }
+          });
+          legend.appendChild(el);
+        });
+      }
+      function updateTotal() {
+        const total = donutChart.data.datasets[0].data.reduce(
+          (a, b) => a + Number(b || 0),
+          0
+        );
+        document.getElementById("chartTotal").textContent = total;
+      }
+      function setChartData(arr) {
+        donutChart.data.datasets[0].data = arr;
+        donutChart.update();
+        LS.set("chartData", arr);
+        renderLegend();
+        updateTotal();
+      }
+      // init legend & total
+      setTimeout(() => {
+        renderLegend();
+        updateTotal();
+      }, 50);
+
+      // guard untuk klik chart canvas & tombol demo
+      document.getElementById("donutChart").addEventListener("click", (e) => {
+        if (!IS_LOGGED_IN) {
+          e.preventDefault();
+          gotoLogin("chart");
+        }
+      });
+      document
+        .getElementById("btnSampleChart")
+        .addEventListener("click", (e) => {
+          if (!IS_LOGGED_IN) {
+            e.preventDefault();
+            return gotoLogin("chart-action");
+          }
+          const sample = [50, 40, 60, 75, 45, 30, 41];
+          setChartData(sample);
+        });
+      document
+        .getElementById("btnResetChart")
+        .addEventListener("click", (e) => {
+          if (!IS_LOGGED_IN) {
+            e.preventDefault();
+            return gotoLogin("chart-action");
+          }
+          setChartData(defaultLabels.map(() => 0));
+        });
+
+      /* ================== CALENDAR ================== */
+      const calendarEl = document.getElementById("calendar");
+      let calendar;
+      const defaultEvents = []; // isi dari backend nanti
+
+      const getEvents = () => LS.get("events", defaultEvents);
+      const setEvents = (e) => LS.set("events", e);
+
+      function initCalendar() {
+        calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          height: "auto",
+          selectable: false, // guest tidak bisa select
+          editable: false, // guest tidak bisa drag
+          dayMaxEvents: true,
+          events: getEvents(),
+          headerToolbar: { left: "prev", center: "title", right: "next" },
+          dateClick: function (info) {
+            // klik tanggal => login
+            if (!IS_LOGGED_IN) return gotoLogin("calendar-date");
+          },
+          eventClick: function (info) {
+            // klik event => login
+            if (!IS_LOGGED_IN) return gotoLogin("calendar-event");
+          },
+        });
+        calendar.render();
+      }
+      function refreshCalendar() {
+        calendar.removeAllEvents();
+        calendar.addEventSource(getEvents());
+      }
+
+      // Tombol admin (tetap tampil sesuai file asli, tapi saat guest diarahkan login)
+      document
+        .getElementById("btnTambahKegiatan")
+        .addEventListener("click", (e) => {
+          if (!IS_LOGGED_IN) {
+            e.preventDefault();
+            return gotoLogin("calendar-add");
+          }
+        });
+      document
+        .getElementById("btnHapusSemua")
+        .addEventListener("click", (e) => {
+          if (!IS_LOGGED_IN) {
+            e.preventDefault();
+            return gotoLogin("calendar-delete");
+          }
+        });
+
+      // Boot
+      initCalendar();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+:root {
+  --navy: #0f3652;
+  --cream: #f6f7fb;
+  --accent: #2b6ef3;
+  --card: #e9eef4;
+  --radius: 18px;
+}
+
+* {
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+body {
+  background: var(--cream);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #d8e0ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #194868;
+}
+header nav a {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  margin: 0 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+header nav a.fw-semibold,
+header nav a:hover {
+  color: #0f2f49;
+  text-decoration: none;
+}
+
+.btn-login {
+  background: #2d5070;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+}
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+.main {
+  padding-bottom: 40px;
+}
+
+/* Kartu stok seperti mockup */
+.item-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  text-align: center;
+  transition: 0.2s ease;
+  position: relative !important;
+}
+.item-card:hover {
+  transform: translateY(-3px);
+}
+
+.item-card .info-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: #3e5576;
+  font-weight: 700;
+  border: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  cursor: default;
+  z-index: 10;
+}
+
+.item-card img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #f4f6fa;
+  margin-bottom: 12px;
+}
+.item-card h6 {
+  font-weight: 600;
+  color: #0f2f49;
+}
+.item-card .desc {
+  font-size: 13px;
+  color: #5a6672;
+  min-height: 40px;
+  margin: 4px 0 12px;
+}
+
+.counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.counter button {
+  min-width: 40px;
+  border-radius: 10px;
+  border: none;
+  padding: 4px 0;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(10, 40, 60, 0.05);
+}
+
+/* Bentuk pill stok seperti contoh (angka di tengah) */
+.qty-pill {
+  min-width: 60px;
+  display: inline-block;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 600;
+  color: #0f2f49;
+  box-shadow: inset 0 0 0 1px rgba(10, 40, 60, 0.05);
+}
+
+#btnNext {
+  min-width: 120px;
+  border-radius: 999px;
+}
+
+@media (max-width: 991.98px) {
+  .page-wrap {
+    padding: 16px;
+  }
+}

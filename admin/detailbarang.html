@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detail Barang</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Navbar style (punya Anda) -->
+  <link rel="stylesheet" href="../skripsi/navbar.css">
+
+  <style>
+    body { background:#f6f7fb; font-family: 'Poppins', sans-serif; }
+    .container-narrow{ max-width:1040px; }
+    .card-soft{
+      border:0; border-radius:18px; box-shadow:0 10px 28px rgba(20,36,70,.08); background:#fff;
+    }
+    .img-thumb{
+      width:100%; max-width:320px; height:320px; object-fit:cover;
+      border-radius:16px; background:#eef2f7;
+    }
+    .badge-chip{
+      background:#e9eef6; color:#2b3a55;
+      border-radius:12px; padding:.55rem .9rem; font-weight:600;
+    }
+    .muted{ color:#6c7a91; }
+    .file-drop{
+      border:1.5px dashed #cfd6e4; border-radius:12px; padding:12px; background:#fbfcff;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+<header class="app-header py-3 shadow-sm">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="brand">LOGO</div>
+    <ul class="nav d-none d-md-flex gap-3">
+      <li class="nav-item"><a class="nav-link" href="#">Status Kegiatan</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Data Siswa</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Kegiatan Marketing</a></li>
+      <li class="nav-item"><a class="nav-link active fw-bold" href="#">Stok Barang</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Managemen Akun</a></li>
+    </ul>
+    <button class="btn btn-login">Log In</button>
+  </div>
+</header>
+<!-- ✅ END NAVBAR -->
+
+<div class="container container-narrow py-4">
+  
+  <!-- Header Page -->
+  <div class="d-flex align-items-center mb-3">
+    <a href="stokbarang.php" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left"></i> Kembali
+    </a>
+    <h3 class="ms-3 mb-0">Detail Barang</h3>
+
+    <!-- Button admin -->
+    <div class="ms-auto d-flex gap-2 admin-only">
+      <button id="btnEdit" class="btn btn-primary"><i class="bi bi-pencil"></i></button>
+      <button id="btnDelete" class="btn btn-danger"><i class="bi bi-trash"></i></button>
+    </div>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div id="viewMode" class="card card-soft p-4">
+    <div class="row g-4">
+      <div class="col-md-5 text-center">
+        <img id="viewImg" class="img-thumb"
+             src="https://via.placeholder.com/300x300?text=Barang" alt="Barang">
+      </div>
+      <div class="col-md-7">
+        <h4 id="viewName" class="fw-bold mb-1">Nama Barang</h4>
+        <p id="viewDesc">Deskripsi barang akan tampil disini...</p>
+
+        <div class="d-flex gap-2 mb-2">
+          <span class="badge-chip"><i class="bi bi-box-seam me-2"></i>Stok: <span id="viewStok">0</span></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE -->
+  <div id="editMode" class="card card-soft p-4 mt-3" style="display:none;">
+    <form onsubmit="return false;">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <label class="fw-semibold">Gambar Barang</label>
+          <img id="editPreview" class="img-thumb mb-2" src="https://via.placeholder.com/300x300?text=Barang">
+          <div class="file-drop">
+            <input id="editImg" class="form-control" type="file" accept="image/*">
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <label class="form-label">Nama Barang</label>
+          <input id="editName" class="form-control mb-2">
+
+          <label class="form-label">Deskripsi</label>
+          <textarea id="editDesc" class="form-control mb-2" rows="4"></textarea>
+
+          <div class="row mb-2">
+            <div class="col">
+              <label class="form-label">Stok</label>
+              <input id="editStok" type="number" class="form-control">
+            </div>
+
+          <button id="btnSave" class="btn btn-primary">Simpan</button>
+          <button id="btnCancel" class="btn btn-outline-secondary">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div> <!-- end container -->
+
+<script>
+  const IS_ADMIN = true; // ubah false jika testing bukan admin
+
+  document.querySelectorAll('.admin-only')
+    .forEach(el => el.style.display = IS_ADMIN ? '' : 'none');
+
+  const viewMode=document.getElementById('viewMode');
+  const editMode=document.getElementById('editMode');
+  const btnEdit=document.getElementById('btnEdit');
+  const btnCancel=document.getElementById('btnCancel');
+  const btnSave=document.getElementById('btnSave');
+  const btnDelete=document.getElementById('btnDelete');
+  const fileInput=document.getElementById('editImg');
+  const imgPrev=document.getElementById('editPreview');
+
+  // Contoh data (mock)
+  const data={
+    nama:"Standing Banner",
+    deskripsi:"Banner besar untuk kegiatan kampus.",
+    stok:50, 
+    gambar:"https://via.placeholder.com/300x300?text=Standing+Banner"
+  };
+
+  function fill(){
+    document.getElementById('viewImg').src=data.gambar;
+    document.getElementById('viewName').textContent=data.nama;
+    document.getElementById('viewDesc').textContent=data.deskripsi;
+    document.getElementById('viewStok').textContent=data.stok;
+
+
+    // edit form
+    imgPrev.src=data.gambar;
+    document.getElementById('editName').value=data.nama;
+    document.getElementById('editDesc').value=data.deskripsi;
+    document.getElementById('editStok').value=data.stok;
+
+  }
+
+  fill();
+
+  btnEdit.onclick=()=>{viewMode.style.display="none";editMode.style.display="";};
+  btnCancel.onclick=()=>{editMode.style.display="none";viewMode.style.display="";}
+  btnSave.onclick=()=>{alert('Simpan (demo). Nanti hubungkan ke PHP.')}
+  btnDelete.onclick=()=>{if(confirm('Hapus?')) alert('hapus (demo)')}
+
+  fileInput.addEventListener('change',(e)=>{
+    if(!e.target.files.length) return;
+    const reader=new FileReader();
+    reader.onload=x=>imgPrev.src=x.target.result;
+    reader.readAsDataURL(e.target.files[0]);
+  });
+</script>
+</body>
+</html>

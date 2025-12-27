@@ -1,0 +1,83 @@
+:root {
+  --primary: #18354a;
+}
+
+/* HEADER */
+.app-header {
+  background: #d8e0ea;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.7rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+
+.app-header .nav-link {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  transition: 0.2s;
+}
+
+.app-header .nav-link.active,
+.app-header .nav-link:hover {
+  color: var(--primary);
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  color: #194868;
+}
+
+.btn-login {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+  transition: 0.2s;
+}
+
+.btn-login:hover {
+  background: #1e3d58;
+  color: #fff;
+}
+
+.card-activity {
+  background: #ffffff;
+  border: 1px solid #c8d9e8;
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  transition: 0.2s;
+}
+
+.card-activity:hover {
+  background: #f5faff;
+}
+
+.school-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #163a56;
+}
+
+.location-text {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2d4e6c;
+  margin-left: 10px;
+}
+
+.time-info,
+.item-info {
+  color: #5a6c7b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-right {
+  font-weight: 700;
+  color: #204f70;
+}

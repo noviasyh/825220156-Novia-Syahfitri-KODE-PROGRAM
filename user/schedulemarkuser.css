@@ -1,0 +1,149 @@
+:root {
+  --radius: 16px;
+  --primary: #0f3652;
+  --accent: #007bff;
+}
+
+/* ===== Header ===== */
+.app-header {
+  background: #d8e0ea;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.app-header .nav-link {
+  color: #18354a;
+  font-weight: 600;
+  opacity: 0.9;
+  transition: 0.2s;
+}
+.app-header .nav-link.active,
+.app-header .nav-link:hover {
+  color: var(--primary);
+}
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  color: #194868;
+}
+.btn-login {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+}
+.btn-login:hover {
+  background: #1e3d58;
+}
+
+/* ===== Layout ===== */
+body {
+  background: #f7fafc;
+  color: var(--primary);
+}
+.page-wrap {
+  padding: 24px;
+}
+.title-page {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.card-soft {
+  background: #fff;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 50px rgba(8, 34, 64, 0.12);
+}
+.card-header {
+  background: transparent;
+  border: 0;
+  padding: 16px 18px;
+  font-weight: 600;
+}
+
+/* ===== Tools Bar ===== */
+.tools-bar {
+  display: flex;
+  gap: 10px;
+}
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9e3ea;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-icon:hover {
+  background: #f3f6f9;
+  color: var(--accent);
+}
+
+/* ===== Event List ===== */
+
+.event-item {
+  border: 1px solid #d9e3ea;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+/* ====== SELECTED STATE (highlight card yang dipilih) ====== */
+.event-item.selected {
+  border: 2px solid #2b6ef3 !important;
+  background-color: #e9f2ff !important;
+  box-shadow: 0 0 0 3px rgba(43, 110, 243, 0.2) !important;
+  transform: scale(1.01);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Opsional: tambahkan efek hover juga biar responsif */
+.event-item:hover {
+  cursor: pointer;
+  background-color: #f4f7ff;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.ev-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.ev-loc {
+  color: #6c8aa1;
+  font-size: 0.85rem;
+}
+.text-muted {
+  font-size: 0.85rem;
+}
+.muted {
+  color: #6c8aa1;
+  font-size: 0.82rem;
+}
+
+/* ===== Modal ===== */
+.modal-header,
+.modal-footer {
+  background: #f3f6f9;
+}
+.modal-body input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+.modal-footer .btn {
+  padding: 8px 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991.98px) {
+  .page-wrap {
+    padding: 16px;
+  }
+}

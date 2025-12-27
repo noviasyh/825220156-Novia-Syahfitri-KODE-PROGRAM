@@ -1,0 +1,79 @@
+/* ===== Halaman Tambah Jadwal (tidak mengubah header) ===== */
+
+body {
+  background: #f8fafc;
+  font-family: "Poppins", system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  color: #1f2d3d;
+}
+
+/* Jarak konten dari header */
+.page-wrap {
+  padding-top: 56px; /* sesuaikan 40–80px jika perlu */
+  padding-bottom: 64px;
+}
+
+/* Kartu form berada di tengah dan lebar proporsional */
+.card-form {
+  max-width: 1080px; /* samakan dengan desainmu; bisa 900–1200px */
+  width: 100%;
+  margin-left: auto; /* center */
+  margin-right: auto; /* center */
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+
+.card-form .card-body {
+  padding: 2rem 2.5rem;
+}
+
+/* Label & input */
+.form-label {
+  font-weight: 600;
+  color: #243b53;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #ced4da;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent, #2b6ef3);
+  box-shadow: 0 0 0 0.15rem rgba(43, 110, 243, 0.25);
+}
+
+/* Tombol Save */
+.btn-save {
+  background: var(--accent, #2b6ef3);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.2s ease;
+}
+.btn-save:hover {
+  background: #185ae0;
+}
+
+/* Feedback validasi */
+.invalid-feedback {
+  font-size: 0.875rem;
+}
+
+/* Responsif */
+@media (max-width: 991.98px) {
+  .card-form {
+    max-width: 100%;
+    margin: 0 1rem;
+  }
+  .card-form .card-body {
+    padding: 1.5rem;
+  }
+}

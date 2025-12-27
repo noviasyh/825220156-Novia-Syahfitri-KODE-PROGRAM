@@ -1,0 +1,138 @@
+:root {
+  --navy: #0f3652;
+  --cream: #f6f7fb;
+  --accent: #2b6ef3;
+  --dark-blue: #18354a;
+  --light-blue: #d8e0ea;
+  --button-bg: #27485f;
+  --btn-hover: #e9eef6;
+}
+
+/* Global Styles */
+* {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: #1b2f3f;
+  margin: 0;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--light-blue);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--navy);
+}
+
+.nav .nav-link {
+  color: var(--dark-blue);
+  font-weight: 600;
+}
+
+.nav .nav-link.active {
+  text-decoration: underline;
+}
+
+.btn-login {
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Header Section */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-container .brand {
+  font-size: 30px; /* Adjusting the brand size */
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav .nav-link {
+  text-transform: uppercase;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav .nav-link:hover {
+  color: var(--accent);
+}
+
+/* Button for login */
+.btn-login:hover {
+  background: #3e5b6a;
+}
+
+/* Button Plus */
+.btn-plus {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #c9d3df;
+  background: #f4f7fb;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 22px;
+}
+
+.btn-plus:hover {
+  background: var(--btn-hover);
+}
+
+/* Button to cancel, save */
+.btn-cancel,
+.btn-save {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancel {
+  background: #f2f2f2;
+}
+
+.btn-save {
+  background: var(--button-bg);
+  color: white;
+}
+
+.btn-cancel:hover {
+  background: #e6e6e6;
+}
+
+.btn-save:hover {
+  background: #3e5b6a;
+}

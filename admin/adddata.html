@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tambah Data Siswa</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .app-header {
+        background: #dfe7f0;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 28px;
+        color: #0f3652;
+      }
+      .nav .nav-link {
+        color: #27485f;
+        font-weight: 600;
+      }
+      .nav .nav-link.active {
+        text-decoration: underline;
+      }
+      .btn-login {
+        background: #27485f;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 16px;
+      }
+
+      .page-title {
+        font-weight: 700;
+        color: #1b2f3f;
+        margin-top: 2rem;
+      }
+      .form-label.required::after {
+        content: " *";
+        color: #d9534f;
+        margin-left: 2px;
+      }
+      .form-control {
+        background: #f7f9fc;
+        border: 1px solid #dbe3ee;
+        border-radius: 10px;
+        height: 44px;
+      }
+      .form-control:focus {
+        border-color: #7aa9ff;
+        box-shadow: 0 0 0 0.2rem rgba(61, 120, 255, 0.15);
+      }
+      .form-actions .btn {
+        height: 44px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="app-header py-3 shadow-sm">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="brand">LOGO</div>
+        <ul class="nav d-none d-md-flex gap-3">
+          <li class="nav-item">
+            <a class="nav-link active" href="status.php">Status Kegiatan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="datasiswa.php">Data Siswa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="schedulemark.html">Kegiatan Marketing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="stokbarang.php">Stok Barang</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="akun.php">Akun</a></li>
+        </ul>
+        <button class="btn btn-login" onclick="location.href='indexadmin.php'">
+          Login
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2 class="page-title mb-4">Tambah Data Siswa</h2>
+
+      <!-- Form yang mengarah ke adddata.php dengan method POST -->
+      <form action="adddata.php" method="POST" autocomplete="off">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label class="form-label required">Nama Sekolah</label>
+            <input
+              type="text"
+              name="sekolah"
+              class="form-control"
+              placeholder="Contoh: SMA 1 Jakarta"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label required">Waktu Kegiatan</label>
+            <input
+              type="date"
+              name="tanggalKegiatan"
+              class="form-control"
+              placeholder="Contoh: SMA 1 Jakarta"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label required">Jumlah Siswa (otomatis)</label>
+            <input
+              type="number"
+              name="jumlah"
+              id="jumlahTotal"
+              class="form-control"
+              value="0"
+              readonly
+            />
+          </div>
+        </div>
+
+        <!-- Baris 2: fakultas -->
+        <div class="row g-4 mt-1">
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FEB</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="feb"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FIKom</label
+            ><input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fikom"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FTI</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fti"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FT</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="ft"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FPSI</label
+            ><input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fpsi"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FH</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fh"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FSRD</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fsrd"
+            />
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <label class="form-label">FK</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              class="form-control fac"
+              name="fk"
+            />
+          </div>
+        </div>
+
+        <div class="form-actions mt-4">
+          <button type="submit" class="btn btn-primary px-4">Save</button>
+          <a href="datasiswa.php" class="btn btn-light ms-2">Batal</a>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      // Auto-sum jumlah siswa
+      const facInputs = document.querySelectorAll(".fac");
+      const totalEl = document.getElementById("jumlahTotal");
+      function sumFaculties() {
+        let total = 0;
+        facInputs.forEach((i) => {
+          const v = parseInt(i.value, 10);
+          total += isNaN(v) || v < 0 ? 0 : v;
+        });
+        totalEl.value = total;
+      }
+      facInputs.forEach((i) => i.addEventListener("input", sumFaculties));
+    </script>
+  </body>
+</html>
